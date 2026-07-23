@@ -1,0 +1,9 @@
+---
+const items = ['Full-Stack', 'React', 'Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'React Native'];
+---
+
+<div class="marquee" data-marquee aria-hidden="true">
+  <div class="marquee__track" data-marquee-track>
+    {[...items, ...items].map((i) => <span class="marquee__item">{i}</span>)}
+  </div>
+</div>

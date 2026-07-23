@@ -4,23 +4,20 @@ export const en = {
     title: "Diego Mueses | Full-Stack Developer & Software Engineer",
     description:
       "Portfolio of Diego Fernando Mueses Zuñiga - Full-Stack Developer specializing in React, Next.js, NestJS, and mobile development. Explore my projects and get in touch.",
-    keywords:
-      "Diego Mueses, Full-Stack Developer, Software Engineer, React, Next.js, NestJS, TypeScript, PostgreSQL, React Native, Web Development, Mobile Development, Cali Colombia",
-    siteName: "Diego Mueses Portfolio",
   },
   nav: {
-    resume: "Resume",
+    experience: "Experience",
     projects: "Projects",
     skills: "Skills",
     about: "About",
-    contact: "Contact me",
-    close: "Close",
-    socials: "Socials",
+    contact: "Contact",
+    available: "Available",
     switchLang: "ES",
-    switchLangLabel: "Switch to Spanish",
+    switchLangLabel: "Cambiar a Español",
     switchLangHref: "/es/",
   },
   hero: {
+    location: "Cali, Colombia · Remote",
     tagline: "Systems/Software Engineer & Full-Stack Developer",
     headline: "I design and build end-to-end web and mobile applications.",
     description:
@@ -29,6 +26,7 @@ export const en = {
     viewProjects: "View Projects",
   },
   work: {
+    label: "(01) — Experience",
     title: "My Work Experience",
     resume: [
       {
@@ -66,31 +64,30 @@ export const en = {
     ],
   },
   projects: {
+    label: "(02) — Selected Work",
     title: "Projects",
     subtitle: "Some of my notable works",
     viewProject: "View Project",
-    technologies: "Technologies:",
-    close: "Close",
+    technologies: "Technologies",
     items: [
-      {
-        description: "Platform to find job opportunities and connect with employers.",
-      },
-      {
-        description: "E-commerce platform for urban fashion and streetwear.",
-      },
+      { description: "Platform to find job opportunities and connect with employers." },
+      { description: "E-commerce platform for urban fashion and streetwear." },
     ],
   },
   skills: {
+    label: "(03) — Stack",
     title: "Tools & Technologies",
   },
   about: {
+    label: "(04) — About",
     title: "About Me",
     intro:
-      "I'm <span class=\"text-accent\">Diego M. Zuñiga</span>, a 21-year-old Systems Engineer from Cali, Colombia, passionate about building digital products that make people's lives easier.",
+      'I\'m <span class="accent">Diego M. Zuñiga</span>, a 21-year-old Systems Engineer from Cali, Colombia, passionate about building digital products that make people\'s lives easier.',
     photosCaption: "Some photos from my last trip in Ecuador 🇪🇨.",
-    body: "Currently, I'm expanding my skills in <span class=\"font-semibold\">DevOps</span> — exploring Linux environments, CI/CD pipelines, and cloud infrastructure<br /><br />Outside of code, you'll find me cheering for Deportivo Cali, listening to all kinds of music (salsa, electronic, rap, and more), or playing competitive games like Fortnite. My long-term goal is to <span class=\"font-bold\">lead impactful tech projects</span> and guide teams to build products that truly improve people's lives.",
+    body: 'Currently, I\'m expanding my skills in <strong>DevOps</strong> — exploring Linux environments, CI/CD pipelines, and cloud infrastructure.<br /><br />Outside of code, you\'ll find me cheering for Deportivo Cali, listening to all kinds of music (salsa, electronic, rap, and more), or playing competitive games like Fortnite. My long-term goal is to <strong>lead impactful tech projects</strong> and guide teams to build products that truly improve people\'s lives.',
   },
   contact: {
+    label: "(05) — Contact",
     badge: "Let's build something together",
     title:
       "Open to collaborations, freelance work, or full-time opportunities. Feel free to reach out!",
@@ -114,12 +111,11 @@ export const en = {
       emailInvalid: "Invalid email address",
       messageMin: "Message must be at least 10 characters",
     },
-    success: "✅ Message sent successfully! I'll get back to you soon.",
-    error: "❌ Failed to send message. Please try again.",
+    success: "✅ Opening your email client…",
     submit: "Send Message",
-    submitting: "Sending...",
   },
   footer: {
-    madeWith: "Made with",
+    madeWith: "Made with Astro · GSAP · Lenis",
+    backToTop: "Back to top",
   },
 } as const;

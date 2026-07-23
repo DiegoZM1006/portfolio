@@ -1,0 +1,256 @@
+---
+import type { Translations } from '../i18n';
+
+interface Props {
+  t: Translations['projects'];
+}
+const { t } = Astro.props;
+
+const projectsMeta = [
+  {
+    title: 'Suarec',
+    link: 'https://www.suarec.com',
+    image: '/shot_suarec.png',
+    hue: '#3b6dff',
+    technologies: ['NestJS', 'Next.js', 'Tailwind CSS', 'TypeScript', 'PostgreSQL', 'React Native'],
+  },
+  {
+    title: 'KZUrban',
+    link: 'https://www.kzurbanstyle.com',
+    image: '/shot_kz.png',
+    hue: '#a855f7',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'],
+  },
+];
+
+const projects = projectsMeta.map((p, i) => ({ ...p, description: t.items[i].description }));
+---
+
+<section id="projects" class="projects section wrap" data-scroll-section>
+  <div class="projects__head">
+    <span class="eyebrow" data-fade>{t.label}</span>
+    <h2 class="h-xl" data-splitreveal>{t.title}</h2>
+    <p class="lead dim" data-fade>{t.subtitle}</p>
+  </div>
+
+  <ul class="projects__list" data-projects>
+    {projects.map((p, i) => (
+      <li class="projects__item" data-fade>
+        <a
+          href={p.link}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          class="projects__link"
+          data-hover
+          data-preview={p.image}
+          style={`--hue:${p.hue}`}
+        >
+          <span class="projects__num">0{i + 1}</span>
+          <span class="projects__title">{p.title}</span>
+          <span class="projects__view">{t.viewProject} ↗</span>
+        </a>
+        <div class="projects__info">
+          <p class="projects__desc dim">{p.description}</p>
+          <div class="projects__tech">
+            <span class="projects__tech-label eyebrow">{t.technologies}</span>
+            <div class="projects__pills">
+              {p.technologies.map((tech) => <span class="pill">{tech}</span>)}
+            </div>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="projects__preview" data-preview-box aria-hidden="true">
+    <img data-preview-img src="" alt="" />
+  </div>
+
+  <div class="projects__modal-overlay" data-modal-close aria-hidden="true"></div>
+  <div class="projects__modal" data-project-modal aria-hidden="true">
+    <button class="projects__modal-close" data-modal-close aria-label="Close" data-hover>&times;</button>
+    <img class="projects__modal-img" data-modal-img src="" alt="" />
+    <p class="projects__modal-desc" data-modal-desc></p>
+    <div class="projects__modal-tech" data-modal-tech></div>
+    <a class="btn btn--solid projects__modal-link" data-modal-link href="#" target="_blank" rel="noopener noreferrer nofollow" data-hover>{t.viewProject} ↗</a>
+  </div>
+</section>
+
+<style>
+  .projects { padding-block: clamp(5rem, 12vh, 10rem); }
+  .projects__head { display: grid; gap: 1.2rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
+
+  .projects__list { border-top: 1px solid var(--line); }
+  .projects__item { border-bottom: 1px solid var(--line); padding-block: clamp(1.6rem, 3.5vw, 2.6rem); }
+
+  .projects__link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.2rem;
+    transition: padding-inline 0.5s var(--ease-out);
+  }
+  .projects__link:hover { padding-inline: clamp(0.5rem, 1.5vw, 1.4rem); }
+  .projects__num { font-family: var(--font-display); font-size: 0.9rem; color: var(--cream-dim); }
+  .projects__title {
+    font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(2.6rem, 9vw, 8rem); line-height: 0.9; letter-spacing: -0.03em;
+    color: var(--cream); transition: color 0.4s var(--ease-out);
+  }
+  .projects__link:hover .projects__title { color: var(--hue); }
+  .projects__view {
+    font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent);
+    opacity: 0; transform: translateX(-8px); transition: all 0.4s var(--ease-out);
+    white-space: nowrap;
+  }
+  .projects__link:hover .projects__view { opacity: 1; transform: translateX(0); }
+
+  .projects__info {
+    display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    margin-top: 1.2rem; padding-left: calc(0.9rem + 1.2rem);
+  }
+  .projects__desc { max-width: 44ch; font-size: 0.95rem; }
+  .projects__tech { display: grid; gap: 0.6rem; }
+  .projects__tech-label { font-size: 0.68rem; }
+  .projects__pills { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 30ch; }
+  .pill {
+    padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 100px;
+    font-size: 0.75rem; color: var(--cream-dim);
+  }
+
+  .projects__preview {
+    position: fixed; top: 0; left: 0; z-index: 800;
+    width: 260px; height: 200px; border-radius: 12px; overflow: hidden;
+    pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(0.9) rotate(-4deg);
+    transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+  .projects__preview.is-visible { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
+  .projects__preview img { width: 100%; height: 100%; object-fit: cover; }
+
+  @media (max-width: 720px) {
+    .projects__info { padding-left: 0; }
+    .projects__preview { display: none; }
+  }
+  @media (hover: none) { .projects__preview { display: none; } }
+
+  /* ---------- Mobile project popup ---------- */
+  .projects__modal-overlay {
+    position: fixed; inset: 0; z-index: 10010;
+    background: rgba(10, 10, 11, 0.7);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s var(--ease-out);
+  }
+  .projects__modal-overlay.is-open { opacity: 1; pointer-events: auto; }
+
+  .projects__modal {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10011;
+    max-height: 88vh; overflow-y: auto;
+    background: var(--ink-2);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0 0 20px 20px;
+    padding: clamp(1.4rem, 6vw, 2.2rem);
+    padding-top: clamp(3.2rem, 10vw, 4rem);
+    display: grid;
+    gap: 1.1rem;
+    transform: translateY(-100%);
+    transition: transform 0.5s var(--ease-out);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  }
+  .projects__modal.is-open { transform: translateY(0); }
+
+  .projects__modal-close {
+    position: absolute; top: 1rem; right: 1rem; z-index: 1;
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border: 1px solid var(--line); border-radius: 50%;
+    font-size: 1.5rem; line-height: 1; color: var(--cream);
+  }
+  .projects__modal-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
+  .projects__modal-desc { font-size: 0.95rem; color: var(--cream-dim); }
+  .projects__modal-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .projects__modal-link { justify-self: start; }
+
+  @media (min-width: 721px) {
+    .projects__modal-overlay, .projects__modal { display: none; }
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-preview-box]');
+  const img = document.querySelector<HTMLImageElement>('[data-preview-img]');
+  const links = document.querySelectorAll<HTMLElement>('.projects__link[data-preview]');
+  if (box && img && window.matchMedia('(hover: hover)').matches) {
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const loop = () => {
+      cx += (tx - cx) * 0.15;
+      cy += (ty - cy) * 0.15;
+      box.style.left = cx + 'px';
+      box.style.top = cy + 'px';
+      raf = requestAnimationFrame(loop);
+    };
+    window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+    links.forEach((link) => {
+      link.addEventListener('mouseenter', () => {
+        const src = link.getAttribute('data-preview');
+        if (src) img.src = src;
+        box.classList.add('is-visible');
+        if (!raf) raf = requestAnimationFrame(loop);
+      });
+      link.addEventListener('mouseleave', () => box.classList.remove('is-visible'));
+    });
+  }
+
+  // Mobile popup: photo, description, technologies, view project
+  const modal = document.querySelector<HTMLElement>('[data-project-modal]');
+  const overlay = document.querySelector<HTMLElement>('.projects__modal-overlay');
+  const modalImg = document.querySelector<HTMLImageElement>('[data-modal-img]');
+  const modalDesc = document.querySelector<HTMLElement>('[data-modal-desc]');
+  const modalTech = document.querySelector<HTMLElement>('[data-modal-tech]');
+  const modalLink = document.querySelector<HTMLAnchorElement>('[data-modal-link]');
+  const closers = document.querySelectorAll<HTMLElement>('[data-modal-close]');
+
+  if (modal && overlay && modalImg && modalDesc && modalTech && modalLink) {
+    const openModal = (item: HTMLElement, link: HTMLAnchorElement) => {
+      modalImg.src = link.getAttribute('data-preview') || '';
+      modalImg.alt = item.querySelector('.projects__title')?.textContent || '';
+      modalDesc.textContent = item.querySelector('.projects__desc')?.textContent || '';
+      modalTech.innerHTML = '';
+      item.querySelectorAll('.pill').forEach((pill) => {
+        const span = document.createElement('span');
+        span.className = 'pill';
+        span.textContent = pill.textContent;
+        modalTech.appendChild(span);
+      });
+      modalLink.href = link.href;
+
+      modal.classList.add('is-open');
+      overlay.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = () => {
+      modal.classList.remove('is-open');
+      overlay.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    };
+
+    links.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        if (!window.matchMedia('(hover: none), (max-width: 720px)').matches) return;
+        e.preventDefault();
+        const item = link.closest<HTMLElement>('.projects__item');
+        if (item) openModal(item, link as HTMLAnchorElement);
+      });
+    });
+
+    closers.forEach((el) => el.addEventListener('click', closeModal));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  }
+</script>

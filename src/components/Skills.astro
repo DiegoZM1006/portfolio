@@ -1,0 +1,64 @@
+---
+import type { Translations } from '../i18n';
+
+interface Props {
+  t: Translations['skills'];
+}
+const { t } = Astro.props;
+
+const skills = [
+  'HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'React Native',
+  'Astro', 'Next.js', 'NestJS', 'TailwindCSS', 'Java', 'Python',
+  'MySQL', 'PostgreSQL', 'MongoDB', 'Git', 'GitHub', 'Docker', 'Figma', 'Framer',
+];
+---
+
+<section id="skills" class="skills section wrap" data-scroll-section>
+  <div class="skills__head">
+    <span class="eyebrow" data-fade>{t.label}</span>
+    <h2 class="h-xl" data-splitreveal>{t.title}</h2>
+  </div>
+
+  <ul class="skills__grid">
+    {skills.map((s, i) => (
+      <li class="skills__item" data-fade data-hover>
+        <span class="skills__i dim">{String(i + 1).padStart(2, '0')}</span>
+        <span class="skills__name">{s}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .skills { padding-block: clamp(5rem, 12vh, 10rem); }
+  .skills__head { display: grid; gap: 1.2rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+
+  .skills__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+  .skills__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: clamp(3.4rem, 6vw, 4.6rem);
+    padding: clamp(0.9rem, 2vw, 1.4rem);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .skills__item::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: var(--accent); transform: translateY(101%);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .skills__item:hover::before { transform: translateY(0); }
+  .skills__item:hover .skills__name,
+  .skills__item:hover .skills__i { color: var(--ink); }
+  .skills__i { font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.05em; transition: color 0.4s var(--ease-out); }
+  .skills__name { font-family: var(--font-display); font-weight: 500; font-size: clamp(0.95rem, 1.5vw, 1.25rem); white-space: nowrap; transition: color 0.4s var(--ease-out); }
+</style>

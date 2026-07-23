@@ -1,0 +1,35 @@
+---
+import type { Translations } from '../i18n';
+
+interface Props {
+  t: Translations['footer'];
+}
+const { t } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer wrap">
+  <span class="dim">© {year} Diego Fernando Mueses Zuñiga</span>
+  <span class="dim">{t.madeWith}</span>
+  <button class="footer__top" data-hover data-scroll-top>{t.backToTop} ↑</button>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-block: clamp(1.5rem, 3vw, 2rem) clamp(2rem, 4vw, 3rem);
+    font-size: 0.85rem;
+  }
+  .footer__top { font-size: 0.85rem; }
+</style>
+
+<script>
+  document.querySelector('[data-scroll-top]')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>

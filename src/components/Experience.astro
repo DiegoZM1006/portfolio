@@ -1,0 +1,95 @@
+---
+import type { Translations } from '../i18n';
+
+interface Props {
+  t: Translations['work'];
+}
+const { t } = Astro.props;
+
+const companies = [
+  { img: '/Sperientia.png', name: 'Sperientia: [Studio+Lab]', link: 'https://sperientia.com', duration: '2026 — Current', place: 'Mexico, Remote' },
+  { img: '/suarec.jpeg', name: 'Suarec — Technology Startup', link: 'https://suarec.com', duration: '2025 — 2025', place: 'Cali, Colombia' },
+  { img: '/encora.webp', name: "Winner · Encora TechTitans Bootcamp", link: 'https://www.instagram.com/p/C9K4h6fRJsX/', duration: '2024 — 2025', place: 'Cali, Colombia' },
+  { img: '/icesi.png', name: 'Icesi University', link: undefined, duration: '2022 — 2023', place: 'Cali, Colombia' },
+];
+
+const resume = companies.map((c, i) => ({
+  ...c,
+  position: t.resume[i].position,
+  achievements: t.resume[i].achievements,
+}));
+---
+
+<section id="experience" class="exp section wrap" data-scroll-section>
+  <div class="exp__head">
+    <span class="eyebrow" data-fade>{t.label}</span>
+    <h2 class="h-xl" data-splitreveal>{t.title}</h2>
+  </div>
+
+  <ul class="exp__list">
+    {resume.map((job) => (
+      <li class="exp__row" data-fade data-hover>
+        <div class="exp__brand">
+          <img src={job.img} alt={job.name} width="52" height="52" loading="lazy" class="exp__logo" />
+          <div class="exp__meta">
+            <h3 class="exp__name">
+              {job.name}
+              {job.link && (
+                <a href={job.link} target="_blank" rel="noopener noreferrer" class="exp__link" aria-label={job.name}>↗</a>
+              )}
+            </h3>
+            <p class="exp__pos dim">{job.position}</p>
+          </div>
+          <div class="exp__when">
+            <span class="exp__date">{job.duration}</span>
+            <span class="exp__place dim">{job.place}</span>
+          </div>
+        </div>
+        <ul class="exp__achievements">
+          {job.achievements.map((a) => (
+            <li><span class="exp__dot"></span>{a}</li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .exp { padding-block: clamp(5rem, 12vh, 10rem); }
+  .exp__head { display: grid; gap: 1.2rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+
+  .exp__list { border-top: 1px solid var(--line); }
+  .exp__row {
+    display: grid;
+    gap: 1.4rem;
+    padding-block: clamp(1.8rem, 4vw, 2.8rem);
+    border-bottom: 1px solid var(--line);
+    transition: padding-inline 0.5s var(--ease-out);
+  }
+  .exp__row:hover { padding-inline: clamp(0.5rem, 1.5vw, 1.2rem); }
+
+  .exp__brand { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .exp__logo { border-radius: 10px; object-fit: contain; background: var(--ink-3); padding: 4px; }
+  .exp__meta { display: grid; gap: 0.2rem; }
+  .exp__name {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: clamp(1.1rem, 2.2vw, 1.7rem); letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+  }
+  .exp__link { color: var(--accent); font-size: 0.9em; transition: transform 0.3s var(--ease-out); display: inline-block; }
+  .exp__row:hover .exp__link { transform: translate(3px, -3px); }
+  .exp__pos { font-size: 0.9rem; }
+  .exp__when { margin-left: auto; text-align: right; display: grid; gap: 0.2rem; }
+  .exp__date { font-family: var(--font-display); font-size: 0.9rem; }
+  .exp__place { font-size: 0.82rem; }
+
+  .exp__achievements { display: grid; gap: 0.7rem; max-width: 78ch; padding-left: calc(52px + 1rem); }
+  .exp__achievements li { position: relative; display: flex; gap: 0.7rem; font-size: 0.95rem; color: var(--cream-dim); line-height: 1.5; }
+  .exp__dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 0.55em; }
+
+  @media (max-width: 640px) {
+    .exp__when { margin-left: 0; text-align: left; }
+    .exp__achievements { padding-left: 0; }
+  }
+</style>

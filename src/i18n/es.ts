@@ -4,23 +4,20 @@ export const es = {
     title: "Diego Mueses | Desarrollador Full-Stack e Ingeniero de Software",
     description:
       "Portafolio de Diego Fernando Mueses Zuñiga - Desarrollador Full-Stack especializado en React, Next.js, NestJS y desarrollo móvil. Explora mis proyectos y contáctame.",
-    keywords:
-      "Diego Mueses, Desarrollador Full-Stack, Ingeniero de Software, React, Next.js, NestJS, TypeScript, PostgreSQL, React Native, Desarrollo Web, Desarrollo Móvil, Cali Colombia",
-    siteName: "Portafolio Diego Mueses",
   },
   nav: {
-    resume: "Experiencia",
+    experience: "Experiencia",
     projects: "Proyectos",
     skills: "Habilidades",
     about: "Sobre Mí",
-    contact: "Contáctame",
-    close: "Cerrar",
-    socials: "Redes Sociales",
+    contact: "Contacto",
+    available: "Disponible",
     switchLang: "EN",
     switchLangLabel: "Switch to English",
     switchLangHref: "/",
   },
   hero: {
+    location: "Cali, Colombia · Remoto",
     tagline: "Ingeniero de Sistemas/Software & Desarrollador Full-Stack",
     headline: "Diseño y construyo aplicaciones web y móviles de extremo a extremo.",
     description:
@@ -29,6 +26,7 @@ export const es = {
     viewProjects: "Ver Proyectos",
   },
   work: {
+    label: "(01) — Experiencia",
     title: "Mi Experiencia Laboral",
     resume: [
       {
@@ -66,31 +64,30 @@ export const es = {
     ],
   },
   projects: {
+    label: "(02) — Proyectos Destacados",
     title: "Proyectos",
     subtitle: "Algunos de mis trabajos más destacados",
     viewProject: "Ver Proyecto",
-    technologies: "Tecnologías:",
-    close: "Cerrar",
+    technologies: "Tecnologías",
     items: [
-      {
-        description: "Plataforma para encontrar oportunidades de trabajo y conectar con empleadores.",
-      },
-      {
-        description: "Plataforma de comercio electrónico para moda urbana y streetwear.",
-      },
+      { description: "Plataforma para encontrar oportunidades de trabajo y conectar con empleadores." },
+      { description: "Plataforma de comercio electrónico para moda urbana y streetwear." },
     ],
   },
   skills: {
+    label: "(03) — Stack",
     title: "Herramientas & Tecnologías",
   },
   about: {
+    label: "(04) — Sobre Mí",
     title: "Sobre Mí",
     intro:
-      "Soy <span class=\"text-accent\">Diego M. Zuñiga</span>, un Ingeniero de Sistemas de 21 años de Cali, Colombia, apasionado por construir productos digitales que hagan la vida de las personas más fácil.",
+      'Soy <span class="accent">Diego M. Zuñiga</span>, un Ingeniero de Sistemas de 21 años de Cali, Colombia, apasionado por construir productos digitales que hagan la vida de las personas más fácil.',
     photosCaption: "Algunas fotos de mi último viaje a Ecuador 🇪🇨.",
-    body: "Actualmente, estoy expandiendo mis habilidades en <span class=\"font-semibold\">DevOps</span> — explorando entornos Linux, pipelines de CI/CD e infraestructura en la nube.<br /><br />Fuera del código, me encontrarás apoyando al Deportivo Cali, escuchando todo tipo de música (salsa, electrónica, rap y más), o jugando competitivamente Fortnite. Mi objetivo a largo plazo es <span class=\"font-bold\">liderar proyectos tecnológicos de impacto</span> y guiar equipos para construir productos que realmente mejoren la vida de las personas.",
+    body: 'Actualmente, estoy expandiendo mis habilidades en <strong>DevOps</strong> — explorando entornos Linux, pipelines de CI/CD e infraestructura en la nube.<br /><br />Fuera del código, me encontrarás apoyando al Deportivo Cali, escuchando todo tipo de música (salsa, electrónica, rap y más), o jugando competitivamente Fortnite. Mi objetivo a largo plazo es <strong>liderar proyectos tecnológicos de impacto</strong> y guiar equipos para construir productos que realmente mejoren la vida de las personas.',
   },
   contact: {
+    label: "(05) — Contacto",
     badge: "Construyamos algo juntos",
     title:
       "Abierto a colaboraciones, trabajo freelance u oportunidades de tiempo completo. ¡No dudes en contactarme!",
@@ -114,12 +111,11 @@ export const es = {
       emailInvalid: "Correo electrónico inválido",
       messageMin: "El mensaje debe tener al menos 10 caracteres",
     },
-    success: "✅ ¡Mensaje enviado con éxito! Me pondré en contacto contigo pronto.",
-    error: "❌ Error al enviar el mensaje. Por favor, inténtalo de nuevo.",
+    success: "✅ Abriendo tu cliente de correo…",
     submit: "Enviar Mensaje",
-    submitting: "Enviando...",
   },
   footer: {
-    madeWith: "Hecho con",
+    madeWith: "Hecho con Astro · GSAP · Lenis",
+    backToTop: "Volver arriba",
   },
 } as const;

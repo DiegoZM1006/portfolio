@@ -1,0 +1,115 @@
+---
+import type { Translations } from '../i18n';
+
+interface Props {
+  t: Translations['nav'];
+}
+const { t } = Astro.props;
+
+const links = [
+  { label: t.experience, href: '#experience' },
+  { label: t.projects, href: '#projects' },
+  { label: t.skills, href: '#skills' },
+  { label: t.about, href: '#about' },
+  { label: t.contact, href: '#contact' },
+];
+---
+
+<header class="nav wrap" data-nav>
+  <a class="nav__brand" href="#home" data-hover>
+    <span class="nav__mark">DM</span>
+    <span class="nav__name">Diego&nbsp;Mueses</span>
+  </a>
+
+  <nav class="nav__links" aria-label="Main navigation">
+    {links.map((l) => (
+      <a href={l.href} class="nav__link" data-hover>
+        <span>{l.label}</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="nav__right">
+    <a
+      href={t.switchLangHref}
+      id="lang-switcher"
+      aria-label={t.switchLangLabel}
+      class="nav__lang"
+      data-hover
+    >
+      {t.switchLang}
+    </a>
+    <a href="#contact" class="nav__cta" data-hover>
+      <span>{t.available}</span>
+      <i class="nav__pulse"></i>
+    </a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: clamp(1rem, 2vw, 1.6rem);
+    mix-blend-mode: difference;
+  }
+  .nav__brand { display: flex; align-items: center; gap: 0.7rem; font-family: var(--font-display); font-weight: 600; }
+  .nav__mark {
+    display: grid; place-items: center;
+    width: 38px; height: 38px;
+    border: 1px solid var(--cream); border-radius: 50%;
+    font-size: 0.85rem; letter-spacing: -0.02em;
+  }
+  .nav__name { font-size: 0.95rem; letter-spacing: -0.01em; }
+
+  .nav__links { display: flex; gap: clamp(1rem, 2.2vw, 2.2rem); }
+  .nav__link { position: relative; font-size: 0.85rem; letter-spacing: 0.02em; padding-block: 0.2rem; }
+  .nav__link span { position: relative; display: inline-block; }
+  .nav__link span::after {
+    content: ''; position: absolute; left: 0; bottom: -2px;
+    width: 100%; height: 1px; background: var(--cream);
+    transform: scaleX(0); transform-origin: right;
+    transition: transform 0.45s var(--ease-out);
+  }
+  .nav__link:hover span::after { transform: scaleX(1); transform-origin: left; }
+
+  .nav__right { display: flex; align-items: center; gap: clamp(0.8rem, 1.6vw, 1.5rem); }
+  .nav__lang {
+    display: grid; place-items: center;
+    width: 38px; height: 38px;
+    border: 1px solid var(--line); border-radius: 50%;
+    font-family: var(--font-display); font-weight: 600;
+    font-size: 0.78rem; letter-spacing: 0.02em;
+    transition: background 0.4s var(--ease-out), color 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+  }
+  .nav__lang:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+
+  .nav__cta { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .nav__pulse {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 0 var(--accent); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(200, 255, 54, 0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(200, 255, 54, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(200, 255, 54, 0); }
+  }
+
+  @media (max-width: 900px) { .nav__links { display: none; } }
+  @media (max-width: 520px) { .nav__cta span { display: none; } }
+</style>
+
+<script>
+  const langSwitcher = document.getElementById('lang-switcher');
+  langSwitcher?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const href = langSwitcher.getAttribute('href') || '/';
+    window.location.href = href;
+  });
+</script>

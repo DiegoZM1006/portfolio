@@ -1,26 +1,10 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 
-import tailwindcss from '@tailwindcss/vite';
-
-import react from '@astrojs/react';
-
-import netlify from '@astrojs/netlify';
-
-import sitemap from '@astrojs/sitemap';
-
-// https://astro.build/config
+// https://astro.build
 export default defineConfig({
-  site: 'https://diegozm.netlify.app', // Cambia esto por tu URL de producción
-  
+  site: 'https://diegomueses.dev',
+  server: { port: 4321, host: true },
   vite: {
-    plugins: [tailwindcss()]
+    ssr: { noExternal: ['gsap', 'lenis'] },
   },
-
-  integrations: [
-    react(),
-    sitemap()
-  ],
-  
-  adapter: netlify()
 });
