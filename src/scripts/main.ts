@@ -231,12 +231,18 @@ function initCounters() {
 /* -------------------------------------------------------------
    Marquee infinito
 ------------------------------------------------------------- */
+let marqueeTween: gsap.core.Tween | null = null;
+
 function initMarquee() {
   if (reduceMotion) return;
   const track = document.querySelector<HTMLElement>('[data-marquee-track]');
   if (!track) return;
+
+  marqueeTween?.kill();
+  gsap.set(track, { x: 0 });
+
   const half = track.scrollWidth / 2;
-  gsap.to(track, {
+  marqueeTween = gsap.to(track, {
     x: -half,
     duration: 18,
     ease: 'none',
@@ -310,11 +316,20 @@ function boot() {
     ScrollTrigger.refresh();
   });
 
-  // Refresca al cargar fuentes (evita saltos de layout en el pin)
+  // Refresca al cargar fuentes (evita saltos de layout en el pin y en el marquee)
   if (document.fonts?.ready) {
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
+    document.fonts.ready.then(() => {
+      ScrollTrigger.refresh();
+      initMarquee();
+    });
   }
   window.addEventListener('load', () => ScrollTrigger.refresh());
+
+  let resizeTimer: ReturnType<typeof setTimeout>;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(initMarquee, 200);
+  });
 }
 
 if (document.readyState === 'loading') {
