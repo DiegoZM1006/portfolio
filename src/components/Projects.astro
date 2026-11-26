@@ -199,7 +199,13 @@ const projects = projectsMeta.map((p, i) => ({ ...p, ...t.items[i], preview: pre
     border: 1px solid var(--line); border-radius: 50%;
     font-size: 1.5rem; line-height: 1; color: var(--cream);
   }
-  .projects__modal-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
+  /* height:auto overrides the width/height attributes (kept only to reserve space);
+     screenshots are 4:3, so contain shows them whole, and the cap keeps the text on screen */
+  .projects__modal-img {
+    width: 100%; height: auto; max-height: 42svh;
+    aspect-ratio: 4 / 3; object-fit: contain;
+    border-radius: 12px; background: var(--ink-3);
+  }
   .projects__modal-desc { font-size: 0.95rem; color: var(--cream-dim); }
   .projects__modal-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .projects__modal-link { justify-self: start; }

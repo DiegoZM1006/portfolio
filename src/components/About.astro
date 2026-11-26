@@ -41,15 +41,16 @@ const photos = [
 <style>
   .about__intro { max-width: 26ch; margin-bottom: clamp(2.5rem, 6vw, 4rem); text-wrap: balance; }
 
+  /* Always one row of three: columns shrink with the screen instead of wrapping 2 + 1 */
   .about__photos {
-    display: flex;
-    justify-content: flex-start;
-    gap: clamp(1rem, 3vw, 3rem);
-    flex-wrap: wrap;
-    margin-bottom: 1.2rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 260px));
+    gap: clamp(0.5rem, 2.5vw, 2.5rem);
+    margin-bottom: 1.4rem;
+    padding-block: 0.6rem; /* room for the rotated corners */
   }
   .about__photo {
-    width: clamp(160px, 24vw, 260px);
+    width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
     border: 6px solid var(--cream);
@@ -64,7 +65,10 @@ const photos = [
   .about__body { max-width: 68ch; color: var(--cream-dim); font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.7; }
   .about__body :global(strong) { color: var(--cream); font-weight: 600; }
 
+  /* Phones: slimmer Polaroid frame and a gentler tilt so the three fit side by side */
   @media (max-width: 720px) {
-    .about__photos { gap: 0.8rem; }
+    .about__photo { border-width: 4px; border-bottom-width: 14px; border-radius: 3px; }
+    .about__photo--pos { transform: rotate(3deg); }
+    .about__photo--neg { transform: rotate(-3deg); }
   }
 </style>
