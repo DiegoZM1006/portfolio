@@ -1,5 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import type { Translations } from '../i18n';
+import sperientia from '../assets/Sperientia.png';
+import suarecLogo from '../assets/suarec.jpeg';
+import encora from '../assets/encora.webp';
+import icesi from '../assets/icesi.png';
 
 interface Props {
   t: Translations['work'];
@@ -7,10 +12,10 @@ interface Props {
 const { t } = Astro.props;
 
 const companies = [
-  { img: '/Sperientia.png', name: 'Sperientia: [Studio+Lab]', link: 'https://sperientia.com', duration: '2026 — Current', place: 'Mexico, Remote' },
-  { img: '/suarec.jpeg', name: 'Suarec — Technology Startup', link: 'https://suarec.com', duration: '2025 — 2025', place: 'Cali, Colombia' },
-  { img: '/encora.webp', name: "Winner · Encora TechTitans Bootcamp", link: 'https://www.instagram.com/p/C9K4h6fRJsX/', duration: '2024 — 2025', place: 'Cali, Colombia' },
-  { img: '/icesi.png', name: 'Icesi University', link: undefined, duration: '2022 — 2023', place: 'Cali, Colombia' },
+  { img: sperientia, name: 'Sperientia: [Studio+Lab]', link: 'https://sperientia.com', duration: '2026 — Current', place: 'Mexico, Remote' },
+  { img: suarecLogo, name: 'Suarec — Technology Startup', link: 'https://suarec.com', duration: '2025 — 2025', place: 'Cali, Colombia' },
+  { img: encora, name: "Winner · Encora TechTitans Bootcamp", link: 'https://www.instagram.com/p/C9K4h6fRJsX/', duration: '2024 — 2025', place: 'Cali, Colombia' },
+  { img: icesi, name: 'Icesi University', link: undefined, duration: '2022 — 2023', place: 'Cali, Colombia' },
 ];
 
 const resume = companies.map((c, i) => ({
@@ -30,7 +35,7 @@ const resume = companies.map((c, i) => ({
     {resume.map((job) => (
       <li class="exp__row">
         <div class="exp__brand">
-          <img src={job.img} alt="" width="52" height="52" loading="lazy" class="exp__logo" />
+          <Image src={job.img} alt="" width={52} height={52} densities={[1, 2]} fit="contain" loading="lazy" decoding="async" class="exp__logo" />
           <div class="exp__meta">
             <h3 class="exp__name">
               {job.name}

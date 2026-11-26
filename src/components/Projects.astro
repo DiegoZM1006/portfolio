@@ -1,5 +1,9 @@
 ---
+import { getImage } from 'astro:assets';
 import type { Translations } from '../i18n';
+import shotPynweed from '../assets/shot_pynweed.png';
+import shotSuarec from '../assets/shot_suarec.png';
+import shotKz from '../assets/shot_kz.png';
 
 interface Props {
   t: Translations['projects'];
@@ -10,7 +14,7 @@ const projectsMeta = [
   {
     title: 'Pynweed Labs',
     link: 'https://www.pynweedlabs.com',
-    image: '/shot_pynweed.png',
+    image: shotPynweed,
     hue: '#b8f030',
     isNew: true,
     technologies: ['Next.js', 'Payload CMS', 'TypeScript', 'PostgreSQL', 'Tailwind CSS', 'Playwright'],
@@ -18,20 +22,24 @@ const projectsMeta = [
   {
     title: 'Suarec',
     link: 'https://www.suarec.com',
-    image: '/shot_suarec.png',
+    image: shotSuarec,
     hue: '#3b6dff',
     technologies: ['NestJS', 'Next.js', 'Tailwind CSS', 'TypeScript', 'PostgreSQL', 'React Native'],
   },
   {
     title: 'KZUrban',
     link: 'https://www.kzurbanstyle.com',
-    image: '/shot_kz.png',
+    image: shotKz,
     hue: '#a855f7',
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'PostgreSQL'],
   },
 ];
 
-const projects = projectsMeta.map((p, i) => ({ ...p, ...t.items[i] }));
+// Previews show at 260px (hover) and ~full phone width (modal): 800px WebP covers both at 2x
+const previews = await Promise.all(
+  projectsMeta.map((p) => getImage({ src: p.image, width: 800, format: 'webp', quality: 75 })),
+);
+const projects = projectsMeta.map((p, i) => ({ ...p, ...t.items[i], preview: previews[i].src }));
 ---
 
 <section id="projects" class="projects section wrap" data-scroll-section>
@@ -49,7 +57,7 @@ const projects = projectsMeta.map((p, i) => ({ ...p, ...t.items[i] }));
           rel="noopener noreferrer nofollow"
           class="projects__link"
           data-hover
-          data-preview={p.image}
+          data-preview={p.preview}
           data-title={p.title}
           style={`--hue:${p.hue}`}
         >
@@ -74,13 +82,13 @@ const projects = projectsMeta.map((p, i) => ({ ...p, ...t.items[i] }));
   </ul>
 
   <div class="projects__preview" data-preview-box aria-hidden="true">
-    <img data-preview-img src="" alt="" />
+    <img data-preview-img alt="" width="260" height="200" decoding="async" />
   </div>
 
   <div class="projects__modal-overlay" data-modal-close aria-hidden="true"></div>
   <div class="projects__modal" data-project-modal role="dialog" aria-modal="true" aria-label={t.title} aria-hidden="true" inert>
     <button class="projects__modal-close" data-modal-close aria-label={t.close} data-hover>&times;</button>
-    <img class="projects__modal-img" data-modal-img src="" alt="" />
+    <img class="projects__modal-img" data-modal-img alt="" width="800" height="600" decoding="async" />
     <p class="projects__modal-desc" data-modal-desc></p>
     <div class="projects__modal-tech" data-modal-tech></div>
     <a class="btn btn--solid projects__modal-link" data-modal-link href="#" target="_blank" rel="noopener noreferrer nofollow" data-hover>{t.viewProject} ↗</a>
@@ -210,6 +218,20 @@ const projects = projectsMeta.map((p, i) => ({ ...p, ...t.items[i] }));
   const box = document.querySelector<HTMLElement>('[data-preview-box]');
   const img = document.querySelector<HTMLImageElement>('[data-preview-img]');
   const links = document.querySelectorAll<HTMLElement>('.projects__link[data-preview]');
+
+  // Warm the preview cache as the section approaches, so hover/modal images show instantly
+  const list = document.querySelector('[data-projects]');
+  if (list && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      links.forEach((l) => {
+        const src = l.getAttribute('data-preview');
+        if (src) { const im = new Image(); im.decoding = 'async'; im.src = src; }
+      });
+    }, { rootMargin: '600px 0px' });
+    io.observe(list);
+  }
   if (box && img && window.matchMedia('(hover: hover)').matches) {
     let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
     const loop = () => {

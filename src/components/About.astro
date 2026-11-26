@@ -1,5 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import type { Translations } from '../i18n';
+import trip1 from '../assets/trip_1.jpg';
+import trip2 from '../assets/trip_2.jpg';
+import trip3 from '../assets/trip_3.jpg';
 
 interface Props {
   t: Translations['about'];
@@ -7,9 +11,9 @@ interface Props {
 const { t } = Astro.props;
 
 const photos = [
-  { url: '/trip_1.jpg', rot: 'neg' },
-  { url: '/trip_3.jpg', rot: 'pos' },
-  { url: '/trip_2.jpg', rot: 'neg' },
+  { src: trip1, rot: 'neg' },
+  { src: trip3, rot: 'pos' },
+  { src: trip2, rot: 'neg' },
 ];
 ---
 
@@ -24,7 +28,7 @@ const photos = [
   <div class="about__photos">
     {photos.map((p) => (
       <div class={`about__photo about__photo--${p.rot}`}>
-        <img src={p.url} alt="" width="260" height="260" loading="lazy" />
+        <Image src={p.src} alt="" width={260} densities={[1, 2]} loading="lazy" decoding="async" />
       </div>
     ))}
   </div>

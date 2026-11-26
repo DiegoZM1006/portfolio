@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import photo from '../assets/photo.png';
 
 interface Props {
   lang?: string;
@@ -12,7 +14,8 @@ const site = Astro.site ?? new URL('https://diegozm.netlify.app');
 const canonical = new URL(Astro.url.pathname, site).href;
 const enUrl = new URL('/', site).href;
 const esUrl = new URL('/es/', site).href;
-const ogImage = new URL('/photo.png', site).href;
+const og = await getImage({ src: photo, width: 600, format: 'png' });
+const ogImage = new URL(og.src, site).href;
 const skipLabel = lang === 'es' ? 'Saltar al contenido' : 'Skip to content';
 const personLd = {
   '@context': 'https://schema.org',

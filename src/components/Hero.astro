@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import type { Translations } from '../i18n';
+import photo from '../assets/photo.png';
 
 interface Props {
   t: Translations['hero'];
@@ -15,11 +17,13 @@ const socials = [
 <section id="home" class="hero section" data-scroll-section>
   <div class="hero__grid wrap" data-hero>
     <div class="hero__top" data-fade>
-      <img
-        src="/photo.png"
+      <Image
+        src={photo}
         alt="Diego Fernando Mueses Zuñiga"
-        width="72"
-        height="72"
+        width={72}
+        height={72}
+        densities={[1, 2]}
+        loading="eager"
         fetchpriority="high"
         class="hero__photo"
       />
