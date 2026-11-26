@@ -8,6 +8,22 @@ interface Props {
 }
 
 const { lang = 'en', title, description } = Astro.props;
+const site = Astro.site ?? new URL('https://diegozm.netlify.app');
+const canonical = new URL(Astro.url.pathname, site).href;
+const enUrl = new URL('/', site).href;
+const esUrl = new URL('/es/', site).href;
+const ogImage = new URL('/photo.png', site).href;
+const skipLabel = lang === 'es' ? 'Saltar al contenido' : 'Skip to content';
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Diego Fernando Mueses Zuñiga',
+  url: enUrl,
+  image: ogImage,
+  jobTitle: 'Full-Stack Developer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Cali', addressCountry: 'CO' },
+  sameAs: ['https://github.com/DiegoZM1006', 'https://www.linkedin.com/in/diego-fmz'],
+};
 ---
 
 <!doctype html>
@@ -21,30 +37,42 @@ const { lang = 'en', title, description } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Diego Fernando Mueses Zuñiga" />
-    <meta name="theme-color" content="#0a0a0b" />
+    <meta name="theme-color" content="#0d2b22" />
+
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
 
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
 
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=Big+Shoulders+Display:wght@700;800;900&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
+    <a class="skip-link" href="#main">{skipLabel}</a>
     <div class="grain" aria-hidden="true"></div>
 
     <div class="cursor-ring" aria-hidden="true"></div>
     <div class="cursor-dot" aria-hidden="true"></div>
 
-    <div class="preloader" aria-hidden="true">
-      <div class="preloader__counter">0<span>%</span></div>
-      <div class="preloader__word">Diego Mueses — Portfolio ©2026</div>
-    </div>
-    <div class="preloader__bar" aria-hidden="true"></div>
 
     <slot />
 

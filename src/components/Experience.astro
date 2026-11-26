@@ -20,17 +20,17 @@ const resume = companies.map((c, i) => ({
 }));
 ---
 
-<section id="experience" class="exp section wrap" data-scroll-section>
-  <div class="exp__head">
-    <span class="eyebrow" data-fade>{t.label}</span>
-    <h2 class="h-xl" data-splitreveal>{t.title}</h2>
+<section id="experience" class="exp section wrap rail" data-scroll-section>
+  <div class="rail__head">
+    <h2 class="h-xl">{t.title}</h2>
+    <p class="rail__note">{t.note}</p>
   </div>
 
   <ul class="exp__list">
     {resume.map((job) => (
-      <li class="exp__row" data-fade data-hover>
+      <li class="exp__row">
         <div class="exp__brand">
-          <img src={job.img} alt={job.name} width="52" height="52" loading="lazy" class="exp__logo" />
+          <img src={job.img} alt="" width="52" height="52" loading="lazy" class="exp__logo" />
           <div class="exp__meta">
             <h3 class="exp__name">
               {job.name}
@@ -56,37 +56,34 @@ const resume = companies.map((c, i) => ({
 </section>
 
 <style>
-  .exp { padding-block: clamp(5rem, 12vh, 10rem); }
-  .exp__head { display: grid; gap: 1.2rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
-
-  .exp__list { border-top: 1px solid var(--line); }
+  .exp__list { display: grid; }
   .exp__row {
     display: grid;
     gap: 1.4rem;
-    padding-block: clamp(1.8rem, 4vw, 2.8rem);
+    padding-block: clamp(1.6rem, 3.5vw, 2.4rem);
     border-bottom: 1px solid var(--line);
-    transition: padding-inline 0.5s var(--ease-out);
   }
-  .exp__row:hover { padding-inline: clamp(0.5rem, 1.5vw, 1.2rem); }
+  .exp__row:first-child { padding-top: 0; }
+  .exp__row:last-child { border-bottom: 0; }
 
   .exp__brand { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
   .exp__logo { border-radius: 10px; object-fit: contain; background: var(--ink-3); padding: 4px; }
   .exp__meta { display: grid; gap: 0.2rem; }
   .exp__name {
-    font-family: var(--font-display); font-weight: 600;
-    font-size: clamp(1.1rem, 2.2vw, 1.7rem); letter-spacing: -0.01em;
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1;
     display: inline-flex; align-items: center; gap: 0.6rem;
   }
-  .exp__link { color: var(--accent); font-size: 0.9em; transition: transform 0.3s var(--ease-out); display: inline-block; }
-  .exp__row:hover .exp__link { transform: translate(3px, -3px); }
+  .exp__link { color: var(--accent); font-size: 0.8em; transition: transform 0.3s var(--ease-out); display: inline-block; }
+  .exp__link:hover, .exp__link:focus-visible { transform: translate(3px, -3px); }
   .exp__pos { font-size: 0.9rem; }
   .exp__when { margin-left: auto; text-align: right; display: grid; gap: 0.2rem; }
-  .exp__date { font-family: var(--font-display); font-size: 0.9rem; }
+  .exp__date { font-variant-numeric: tabular-nums; font-size: 0.95rem; }
   .exp__place { font-size: 0.82rem; }
 
-  .exp__achievements { display: grid; gap: 0.7rem; max-width: 78ch; padding-left: calc(52px + 1rem); }
+  .exp__achievements { display: grid; gap: 0.7rem; max-width: 70ch; padding-left: calc(52px + 1rem); }
   .exp__achievements li { position: relative; display: flex; gap: 0.7rem; font-size: 0.95rem; color: var(--cream-dim); line-height: 1.5; }
-  .exp__dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 0.55em; }
+  .exp__dot { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 1px; transform: rotate(45deg); background: var(--accent); margin-top: 0.55em; }
 
   @media (max-width: 640px) {
     .exp__when { margin-left: 0; text-align: left; }

@@ -6,59 +6,57 @@ interface Props {
 }
 const { t } = Astro.props;
 
-const skills = [
-  'HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'React Native',
-  'Astro', 'Next.js', 'NestJS', 'TailwindCSS', 'Java', 'Python',
-  'MySQL', 'PostgreSQL', 'MongoDB', 'Git', 'GitHub', 'Docker', 'Figma', 'Framer',
+// Grouped by where each tool lives in a product, in the same order as t.groups
+const groups = [
+  ['React', 'Next.js', 'Astro', 'TypeScript', 'JavaScript', 'TailwindCSS', 'HTML5', 'CSS3'],
+  ['NestJS', 'Payload CMS', 'Java', 'Python'],
+  ['PostgreSQL', 'MySQL', 'MongoDB'],
+  ['React Native'],
+  ['Git', 'GitHub', 'Docker', 'Figma', 'Framer'],
 ];
 ---
 
-<section id="skills" class="skills section wrap" data-scroll-section>
-  <div class="skills__head">
-    <span class="eyebrow" data-fade>{t.label}</span>
-    <h2 class="h-xl" data-splitreveal>{t.title}</h2>
+<section id="skills" class="skills section wrap rail" data-scroll-section>
+  <div class="rail__head">
+    <h2 class="h-xl">{t.title}</h2>
+    <p class="rail__note">{t.note}</p>
   </div>
 
-  <ul class="skills__grid">
-    {skills.map((s, i) => (
-      <li class="skills__item" data-fade data-hover>
-        <span class="skills__i dim">{String(i + 1).padStart(2, '0')}</span>
-        <span class="skills__name">{s}</span>
-      </li>
+  <dl class="skills__groups">
+    {groups.map((items, i) => (
+      <div class="skills__group">
+        <dt class="skills__label">{t.groups[i]}</dt>
+        <dd>
+          <ul class="skills__list">
+            {items.map((s) => <li>{s}</li>)}
+          </ul>
+        </dd>
+      </div>
     ))}
-  </ul>
+  </dl>
 </section>
 
 <style>
-  .skills { padding-block: clamp(5rem, 12vh, 10rem); }
-  .skills__head { display: grid; gap: 1.2rem; margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
-
-  .skills__grid {
+  .skills__groups { display: grid; }
+  .skills__group {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    border-top: 1px solid var(--line);
-    border-left: 1px solid var(--line);
-  }
-  .skills__item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    min-height: clamp(3.4rem, 6vw, 4.6rem);
-    padding: clamp(0.9rem, 2vw, 1.4rem);
-    border-right: 1px solid var(--line);
+    gap: 0.6rem 2rem;
+    padding-block: clamp(1.1rem, 2.4vw, 1.6rem);
     border-bottom: 1px solid var(--line);
-    overflow: hidden;
-    isolation: isolate;
   }
-  .skills__item::before {
-    content: ''; position: absolute; inset: 0; z-index: -1;
-    background: var(--accent); transform: translateY(101%);
-    transition: transform 0.4s var(--ease-out);
+  .skills__group:first-child { padding-top: 0; }
+  .skills__group:last-child { border-bottom: 0; }
+  @media (min-width: 720px) {
+    .skills__group { grid-template-columns: 11rem 1fr; align-items: baseline; }
   }
-  .skills__item:hover::before { transform: translateY(0); }
-  .skills__item:hover .skills__name,
-  .skills__item:hover .skills__i { color: var(--ink); }
-  .skills__i { font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.05em; transition: color 0.4s var(--ease-out); }
-  .skills__name { font-family: var(--font-display); font-weight: 500; font-size: clamp(0.95rem, 1.5vw, 1.25rem); white-space: nowrap; transition: color 0.4s var(--ease-out); }
+  .skills__label { color: var(--cream-dim); font-size: 0.95rem; }
+  .skills__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.4rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    line-height: 1.1;
+  }
 </style>

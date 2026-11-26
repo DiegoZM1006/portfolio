@@ -8,6 +8,14 @@ const { t } = Astro.props;
 
 const projectsMeta = [
   {
+    title: 'Pynweed Labs',
+    link: 'https://www.pynweedlabs.com',
+    image: '/shot_pynweed.png',
+    hue: '#b8f030',
+    isNew: true,
+    technologies: ['Next.js', 'Payload CMS', 'TypeScript', 'PostgreSQL', 'Tailwind CSS', 'Playwright'],
+  },
+  {
     title: 'Suarec',
     link: 'https://www.suarec.com',
     image: '/shot_suarec.png',
@@ -23,19 +31,18 @@ const projectsMeta = [
   },
 ];
 
-const projects = projectsMeta.map((p, i) => ({ ...p, description: t.items[i].description }));
+const projects = projectsMeta.map((p, i) => ({ ...p, ...t.items[i] }));
 ---
 
 <section id="projects" class="projects section wrap" data-scroll-section>
   <div class="projects__head">
-    <span class="eyebrow" data-fade>{t.label}</span>
-    <h2 class="h-xl" data-splitreveal>{t.title}</h2>
-    <p class="lead dim" data-fade>{t.subtitle}</p>
+    <h2 class="h-xl">{t.title}</h2>
+    <p class="rail__note">{t.subtitle}</p>
   </div>
 
   <ul class="projects__list" data-projects>
-    {projects.map((p, i) => (
-      <li class="projects__item" data-fade>
+    {projects.map((p) => (
+      <li class="projects__item">
         <a
           href={p.link}
           target="_blank"
@@ -43,10 +50,14 @@ const projects = projectsMeta.map((p, i) => ({ ...p, description: t.items[i].des
           class="projects__link"
           data-hover
           data-preview={p.image}
+          data-title={p.title}
           style={`--hue:${p.hue}`}
         >
-          <span class="projects__num">0{i + 1}</span>
-          <span class="projects__title">{p.title}</span>
+          <span class="projects__type">{p.type}</span>
+          <span class="projects__title">
+            {p.title}
+            {p.isNew && <span class="projects__badge">{t.new}</span>}
+          </span>
           <span class="projects__view">{t.viewProject} ↗</span>
         </a>
         <div class="projects__info">
@@ -67,8 +78,8 @@ const projects = projectsMeta.map((p, i) => ({ ...p, description: t.items[i].des
   </div>
 
   <div class="projects__modal-overlay" data-modal-close aria-hidden="true"></div>
-  <div class="projects__modal" data-project-modal aria-hidden="true">
-    <button class="projects__modal-close" data-modal-close aria-label="Close" data-hover>&times;</button>
+  <div class="projects__modal" data-project-modal role="dialog" aria-modal="true" aria-label={t.title} aria-hidden="true" inert>
+    <button class="projects__modal-close" data-modal-close aria-label={t.close} data-hover>&times;</button>
     <img class="projects__modal-img" data-modal-img src="" alt="" />
     <p class="projects__modal-desc" data-modal-desc></p>
     <div class="projects__modal-tech" data-modal-tech></div>
@@ -77,43 +88,57 @@ const projects = projectsMeta.map((p, i) => ({ ...p, description: t.items[i].des
 </section>
 
 <style>
-  .projects { padding-block: clamp(5rem, 12vh, 10rem); }
-  .projects__head { display: grid; gap: 1.2rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
+  .projects { padding-block: clamp(5rem, 12vh, 9rem); border-top: 1px solid var(--line); }
+  .projects__head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
+    gap: 1rem 3rem; margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
 
   .projects__list { border-top: 1px solid var(--line); }
   .projects__item { border-bottom: 1px solid var(--line); padding-block: clamp(1.6rem, 3.5vw, 2.6rem); }
 
   .projects__link {
     display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
+    grid-template-columns: clamp(9rem, 14vw, 14rem) 1fr auto;
+    align-items: baseline;
     gap: 1.2rem;
     transition: padding-inline 0.5s var(--ease-out);
   }
   .projects__link:hover { padding-inline: clamp(0.5rem, 1.5vw, 1.4rem); }
-  .projects__num { font-family: var(--font-display); font-size: 0.9rem; color: var(--cream-dim); }
+  .projects__type { font-size: 0.95rem; color: var(--cream-dim); }
   .projects__title {
-    font-family: var(--font-display); font-weight: 700; text-transform: uppercase;
-    font-size: clamp(2.6rem, 9vw, 8rem); line-height: 0.9; letter-spacing: -0.03em;
+    font-family: var(--font-display); font-weight: 900; text-transform: uppercase;
+    font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.88;
     color: var(--cream); transition: color 0.4s var(--ease-out);
   }
-  .projects__link:hover .projects__title { color: var(--hue); }
+  .projects__link:hover .projects__title,
+  .projects__link:focus-visible .projects__title { color: var(--hue); }
+  .projects__badge {
+    display: inline-block; vertical-align: super; margin-left: 0.6rem;
+    padding: 0.3rem 0.7rem; border-radius: 100px;
+    background: var(--accent); color: var(--ink);
+    font-family: var(--font-body); font-size: clamp(0.7rem, 1vw, 0.85rem);
+    font-weight: 600; text-transform: none; line-height: 1;
+  }
   .projects__view {
-    font-size: 0.85rem; letter-spacing: 0.05em; color: var(--accent);
+    font-size: 0.95rem; font-weight: 600; color: var(--accent);
     opacity: 0; transform: translateX(-8px); transition: all 0.4s var(--ease-out);
     white-space: nowrap;
   }
-  .projects__link:hover .projects__view { opacity: 1; transform: translateX(0); }
+  .projects__link:hover .projects__view,
+  .projects__link:focus-visible .projects__view { opacity: 1; transform: translateX(0); }
+  @media (hover: none) { .projects__view { opacity: 1; transform: none; } }
 
   .projects__info {
     display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
-    margin-top: 1.2rem; padding-left: calc(0.9rem + 1.2rem);
+    margin-top: 1.2rem; padding-left: calc(clamp(9rem, 14vw, 14rem) + 1.2rem);
   }
   .projects__desc { max-width: 44ch; font-size: 0.95rem; }
   .projects__tech { display: grid; gap: 0.6rem; }
-  .projects__tech-label { font-size: 0.68rem; }
+  .projects__tech-label { font-size: 0.85rem; }
   .projects__pills { display: flex; flex-wrap: wrap; gap: 0.5rem; max-width: 30ch; }
-  .pill {
+  .pill,
+  .projects__modal-tech :global(.pill) {
     padding: 0.35rem 0.8rem; border: 1px solid var(--line); border-radius: 100px;
     font-size: 0.75rem; color: var(--cream-dim);
   }
@@ -171,6 +196,11 @@ const projects = projectsMeta.map((p, i) => ({ ...p, description: t.items[i].des
   .projects__modal-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .projects__modal-link { justify-self: start; }
 
+  @media (max-width: 720px) {
+    .projects__link { grid-template-columns: 1fr; gap: 0.4rem; }
+    .projects__info { padding-left: 0; }
+  }
+
   @media (min-width: 721px) {
     .projects__modal-overlay, .projects__modal { display: none; }
   }
@@ -211,9 +241,12 @@ const projects = projectsMeta.map((p, i) => ({ ...p, description: t.items[i].des
   const closers = document.querySelectorAll<HTMLElement>('[data-modal-close]');
 
   if (modal && overlay && modalImg && modalDesc && modalTech && modalLink) {
+    let lastTrigger: HTMLElement | null = null;
+    const closeBtn = modal.querySelector<HTMLElement>('.projects__modal-close');
     const openModal = (item: HTMLElement, link: HTMLAnchorElement) => {
+      lastTrigger = link;
       modalImg.src = link.getAttribute('data-preview') || '';
-      modalImg.alt = item.querySelector('.projects__title')?.textContent || '';
+      modalImg.alt = link.getAttribute('data-title') || '';
       modalDesc.textContent = item.querySelector('.projects__desc')?.textContent || '';
       modalTech.innerHTML = '';
       item.querySelectorAll('.pill').forEach((pill) => {
@@ -227,16 +260,21 @@ const projects = projectsMeta.map((p, i) => ({ ...p, description: t.items[i].des
       modal.classList.add('is-open');
       overlay.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
+      modal.removeAttribute('inert');
       overlay.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      closeBtn?.focus();
     };
 
     const closeModal = () => {
+      if (!modal.classList.contains('is-open')) return;
       modal.classList.remove('is-open');
+      modal.setAttribute('inert', '');
       overlay.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       overlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      lastTrigger?.focus();
     };
 
     links.forEach((link) => {

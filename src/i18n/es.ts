@@ -23,11 +23,11 @@ export const es = {
     description:
       "Con una mentalidad orientada a la resolución de problemas y un enfoque en arquitectura limpia, diseño e implemento soluciones que mejoran el rendimiento, la experiencia del usuario y generan impacto medible. Disfruto colaborar en equipos ágiles y transformar ideas complejas en productos funcionales.",
     downloadCV: "Descargar CV",
-    viewProjects: "Ver Proyectos",
+    viewProjects: "Ver proyectos",
   },
   work: {
-    label: "(01) — Experiencia",
-    title: "Mi Experiencia Laboral",
+    title: "Experiencia",
+    note: "Dónde he trabajado y qué entregué allí.",
     resume: [
       {
         position: "Practicante / Aprendiz",
@@ -64,40 +64,41 @@ export const es = {
     ],
   },
   projects: {
-    label: "(02) — Proyectos Destacados",
     title: "Proyectos",
-    subtitle: "Algunos de mis trabajos más destacados",
-    viewProject: "Ver Proyecto",
+    subtitle: "Productos que diseñé y construí, del más reciente al más antiguo.",
+    viewProject: "Ver proyecto",
     technologies: "Tecnologías",
+    new: "Nuevo",
+    close: "Cerrar",
     items: [
-      { description: "Plataforma para encontrar oportunidades de trabajo y conectar con empleadores." },
-      { description: "Plataforma de comercio electrónico para moda urbana y streetwear." },
+      { type: "Tienda en línea", description: "Tienda en línea para un negocio de vapeadores y accesorios: pedidos por WhatsApp, stock en tiempo real y un panel de administración pensado para el celular, hecho con Payload CMS." },
+      { type: "Plataforma de empleo", description: "Plataforma para encontrar oportunidades de trabajo y conectar con empleadores." },
+      { type: "E-commerce streetwear", description: "Plataforma de comercio electrónico para moda urbana y streetwear." },
     ],
   },
   skills: {
-    label: "(03) — Stack",
-    title: "Herramientas & Tecnologías",
+    title: "Stack",
+    note: "Lo que uso, agrupado según dónde vive dentro de un producto.",
+    groups: ["Frontend", "Backend", "Bases de datos", "Móvil", "Flujo de trabajo y diseño"],
   },
   about: {
-    label: "(04) — Sobre Mí",
-    title: "Sobre Mí",
+    title: "Sobre mí",
     intro:
-      'Soy <span class="accent">Diego M. Zuñiga</span>, un Ingeniero de Sistemas de 21 años de Cali, Colombia, apasionado por construir productos digitales que hagan la vida de las personas más fácil.',
+      'Soy Diego M. Zuñiga, un Ingeniero de Sistemas de 21 años de Cali, Colombia, apasionado por construir productos digitales que hagan la vida de las personas más fácil.',
     photosCaption: "Algunas fotos de mi último viaje a Ecuador 🇪🇨.",
     body: 'Actualmente, estoy expandiendo mis habilidades en <strong>DevOps</strong> — explorando entornos Linux, pipelines de CI/CD e infraestructura en la nube.<br /><br />Fuera del código, me encontrarás apoyando al Deportivo Cali, escuchando todo tipo de música (salsa, electrónica, rap y más), o jugando competitivamente Fortnite. Mi objetivo a largo plazo es <strong>liderar proyectos tecnológicos de impacto</strong> y guiar equipos para construir productos que realmente mejoren la vida de las personas.',
   },
   contact: {
-    label: "(05) — Contacto",
     badge: "Construyamos algo juntos",
     title:
       "Abierto a colaboraciones, trabajo freelance u oportunidades de tiempo completo. ¡No dudes en contactarme!",
   },
   form: {
-    fullName: "Nombre Completo",
+    fullName: "Nombre completo",
     namePlaceholder: "Juan Pérez",
     email: "Correo Electrónico",
     emailPlaceholder: "juanperez@gmail.com",
-    projectType: "Tipo de Proyecto",
+    projectType: "Tipo de proyecto",
     projectTypes: {
       webDev: "Desarrollo Web",
       mobileApp: "Aplicación Móvil",
@@ -112,7 +113,7 @@ export const es = {
       messageMin: "El mensaje debe tener al menos 10 caracteres",
     },
     success: "✅ Abriendo tu cliente de correo…",
-    submit: "Enviar Mensaje",
+    submit: "Enviar mensaje",
   },
   footer: {
     madeWith: "Hecho con Astro · GSAP · Lenis",

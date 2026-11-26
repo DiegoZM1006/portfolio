@@ -23,11 +23,11 @@ export const en = {
     description:
       "With a problem-solving mindset and a focus on clean architecture, I design and implement solutions that improve performance, enhance user experience, and drive measurable impact. I enjoy collaborating in agile teams and turning complex ideas into functional products.",
     downloadCV: "Download CV",
-    viewProjects: "View Projects",
+    viewProjects: "View projects",
   },
   work: {
-    label: "(01) — Experience",
-    title: "My Work Experience",
+    title: "Experience",
+    note: "Where I've worked and what I shipped there.",
     resume: [
       {
         position: "Apprentice Trainee",
@@ -64,40 +64,41 @@ export const en = {
     ],
   },
   projects: {
-    label: "(02) — Selected Work",
     title: "Projects",
-    subtitle: "Some of my notable works",
-    viewProject: "View Project",
+    subtitle: "Products I designed and built, newest first.",
+    viewProject: "View project",
     technologies: "Technologies",
+    new: "New",
+    close: "Close",
     items: [
-      { description: "Platform to find job opportunities and connect with employers." },
-      { description: "E-commerce platform for urban fashion and streetwear." },
+      { type: "Online store", description: "Online store for a vape & accessories shop: WhatsApp ordering, live stock and a mobile-first admin panel built on Payload CMS." },
+      { type: "Job platform", description: "Platform to find job opportunities and connect with employers." },
+      { type: "Streetwear e-commerce", description: "E-commerce platform for urban fashion and streetwear." },
     ],
   },
   skills: {
-    label: "(03) — Stack",
-    title: "Tools & Technologies",
+    title: "Stack",
+    note: "What I reach for, grouped by where it lives in a product.",
+    groups: ["Frontend", "Backend", "Databases", "Mobile", "Workflow & design"],
   },
   about: {
-    label: "(04) — About",
-    title: "About Me",
+    title: "About me",
     intro:
-      'I\'m <span class="accent">Diego M. Zuñiga</span>, a 21-year-old Systems Engineer from Cali, Colombia, passionate about building digital products that make people\'s lives easier.',
+      'I\'m Diego M. Zuñiga, a 21-year-old Systems Engineer from Cali, Colombia, passionate about building digital products that make people\'s lives easier.',
     photosCaption: "Some photos from my last trip in Ecuador 🇪🇨.",
     body: 'Currently, I\'m expanding my skills in <strong>DevOps</strong> — exploring Linux environments, CI/CD pipelines, and cloud infrastructure.<br /><br />Outside of code, you\'ll find me cheering for Deportivo Cali, listening to all kinds of music (salsa, electronic, rap, and more), or playing competitive games like Fortnite. My long-term goal is to <strong>lead impactful tech projects</strong> and guide teams to build products that truly improve people\'s lives.',
   },
   contact: {
-    label: "(05) — Contact",
     badge: "Let's build something together",
     title:
       "Open to collaborations, freelance work, or full-time opportunities. Feel free to reach out!",
   },
   form: {
-    fullName: "Full Name",
+    fullName: "Full name",
     namePlaceholder: "John Doe",
     email: "Email",
     emailPlaceholder: "johnDoe@gmail.com",
-    projectType: "Project Type",
+    projectType: "Project type",
     projectTypes: {
       webDev: "Web Development",
       mobileApp: "Mobile App",
@@ -112,7 +113,7 @@ export const en = {
       messageMin: "Message must be at least 10 characters",
     },
     success: "✅ Opening your email client…",
-    submit: "Send Message",
+    submit: "Send message",
   },
   footer: {
     madeWith: "Made with Astro · GSAP · Lenis",

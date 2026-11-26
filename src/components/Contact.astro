@@ -10,25 +10,24 @@ const { t, tForm } = Astro.props;
 
 <section id="contact" class="contact section wrap" data-scroll-section>
   <div class="contact__head">
-    <span class="eyebrow" data-fade>{t.label}</span>
-    <div class="contact__badge" data-fade>
+    <div class="contact__badge">
       <span class="contact__dot"></span>
       {t.badge}
     </div>
-    <h2 class="contact__title h-lg" data-splitreveal>{t.title}</h2>
+    <h2 class="contact__title h-lg">{t.title}</h2>
   </div>
 
   <form class="contact__form" data-contact-form novalidate>
     <div class="field">
       <label for="cf-name">{tForm.fullName}</label>
-      <input id="cf-name" name="name" type="text" placeholder={tForm.namePlaceholder} data-hover />
-      <span class="field__error" data-error="name"></span>
+      <input id="cf-name" name="name" type="text" autocomplete="name" required aria-describedby="cf-name-err" placeholder={tForm.namePlaceholder} data-hover />
+      <span class="field__error" id="cf-name-err" data-error="name"></span>
     </div>
 
     <div class="field">
       <label for="cf-email">{tForm.email}</label>
-      <input id="cf-email" name="email" type="email" placeholder={tForm.emailPlaceholder} data-hover />
-      <span class="field__error" data-error="email"></span>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-err" placeholder={tForm.emailPlaceholder} data-hover />
+      <span class="field__error" id="cf-email-err" data-error="email"></span>
     </div>
 
     <div class="field">
@@ -43,8 +42,8 @@ const { t, tForm } = Astro.props;
 
     <div class="field field--full">
       <label for="cf-msg">{tForm.message}</label>
-      <textarea id="cf-msg" name="message" rows="4" placeholder={tForm.messagePlaceholder} data-hover></textarea>
-      <span class="field__error" data-error="message"></span>
+      <textarea id="cf-msg" name="message" required aria-describedby="cf-msg-err" rows="4" placeholder={tForm.messagePlaceholder} data-hover></textarea>
+      <span class="field__error" id="cf-msg-err" data-error="message"></span>
     </div>
 
     <div class="field--full contact__submit">
@@ -68,6 +67,8 @@ const { t, tForm } = Astro.props;
     const setError = (name, msg) => {
       const el = form.querySelector(`[data-error="${name}"]`);
       if (el) el.textContent = msg || '';
+      const input = form.querySelector(`[name="${name}"]`);
+      if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     };
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -93,14 +94,14 @@ const { t, tForm } = Astro.props;
 </script>
 
 <style>
-  .contact { padding-block: clamp(5rem, 12vh, 10rem) 4rem; }
+  .contact { padding-block: clamp(5rem, 12vh, 9rem) 4rem; border-top: 1px solid var(--line); }
   .contact__head { display: grid; gap: 1.4rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
   .contact__badge {
     display: inline-flex; align-items: center; gap: 0.6rem; width: fit-content;
     padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 100px;
     font-size: 0.85rem;
   }
-  .contact__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  .contact__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
   .contact__title { max-width: 24ch; }
 
   .contact__form {
@@ -112,7 +113,7 @@ const { t, tForm } = Astro.props;
   }
   .field { display: grid; gap: 0.6rem; }
   .field--full { grid-column: 1 / -1; }
-  .field label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cream-dim); }
+  .field label { font-size: 0.95rem; color: var(--cream-dim); }
   .field input, .field select, .field textarea {
     width: 100%;
     background: transparent;
@@ -121,15 +122,16 @@ const { t, tForm } = Astro.props;
     padding: 0.8rem 0;
     color: var(--cream);
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 1.05rem;
     transition: border-color 0.4s var(--ease-out);
   }
   .field textarea { resize: vertical; }
   .field select { cursor: pointer; }
   .field select option { background: var(--ink-2); color: var(--cream); }
-  .field input::placeholder, .field textarea::placeholder { color: rgba(168, 162, 154, 0.5); }
-  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); }
-  .field__error { font-size: 0.78rem; color: var(--accent-2); min-height: 1em; }
+  .field input::placeholder, .field textarea::placeholder { color: rgba(169, 188, 176, 0.6); }
+  .field input:focus, .field select:focus, .field textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+  .field [aria-invalid='true'] { border-color: var(--danger); }
+  .field__error { font-size: 0.9rem; color: var(--danger); min-height: 1em; }
 
   .contact__submit { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
   .contact__status { font-size: 0.9rem; color: var(--cream-dim); }
